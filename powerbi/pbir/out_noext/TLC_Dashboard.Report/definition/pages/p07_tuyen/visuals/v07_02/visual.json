@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v07_02",
+  "position": {
+    "x": 646,
+    "y": 76,
+    "z": 200,
+    "height": 632,
+    "width": 618,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a07_top_routes_by_borough"
+                    }
+                  },
+                  "Property": "pu_borough"
+                }
+              },
+              "queryRef": "a07_top_routes_by_borough.pu_borough",
+              "nativeQueryRef": "pu_borough",
+              "displayName": "Quận đón"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a07_top_routes_by_borough"
+                        }
+                      },
+                      "Property": "rk"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a07_top_routes_by_borough.rk)",
+              "nativeQueryRef": "Sum of rk",
+              "displayName": "Hạng",
+              "format": "#,0"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a07_top_routes_by_borough"
+                    }
+                  },
+                  "Property": "pu_zone"
+                }
+              },
+              "queryRef": "a07_top_routes_by_borough.pu_zone",
+              "nativeQueryRef": "pu_zone",
+              "displayName": "Khu đón"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a07_top_routes_by_borough"
+                    }
+                  },
+                  "Property": "do_zone"
+                }
+              },
+              "queryRef": "a07_top_routes_by_borough.do_zone",
+              "nativeQueryRef": "do_zone",
+              "displayName": "Khu trả"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a07_top_routes_by_borough"
+                        }
+                      },
+                      "Property": "trips"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a07_top_routes_by_borough.trips)",
+              "nativeQueryRef": "Sum of trips",
+              "displayName": "Số chuyến",
+              "format": "#,0"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "a07_top_routes_by_borough"
+                      }
+                    },
+                    "Property": "trips"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 10 theo quận đón'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v08_09",
+  "position": {
+    "x": 232,
+    "y": 455,
+    "z": 900,
+    "height": 253,
+    "width": 1032,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a08_long"
+                    }
+                  },
+                  "Property": "borough"
+                }
+              },
+              "queryRef": "a08_long.borough",
+              "nativeQueryRef": "borough",
+              "displayName": "Quận"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a08_long"
+                        }
+                      },
+                      "Property": "so_tien"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a08_long.so_tien)",
+              "nativeQueryRef": "Sum of so_tien",
+              "displayName": "Số tiền (USD)"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a08_long"
+                    }
+                  },
+                  "Property": "thanh_phan"
+                }
+              },
+              "queryRef": "a08_long.thanh_phan",
+              "nativeQueryRef": "thanh_phan",
+              "displayName": "Cấu phần"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "a08_long"
+                  }
+                },
+                "Property": "borough"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ trọng cấu phần theo quận'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

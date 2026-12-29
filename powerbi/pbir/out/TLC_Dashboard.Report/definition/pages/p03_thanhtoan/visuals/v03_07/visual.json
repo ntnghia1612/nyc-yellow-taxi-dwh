@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v03_07",
+  "position": {
+    "x": 912,
+    "y": 424,
+    "z": 700,
+    "height": 284,
+    "width": 352,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a03_payment_borough_month"
+                    }
+                  },
+                  "Property": "borough"
+                }
+              },
+              "queryRef": "a03_payment_borough_month.borough",
+              "nativeQueryRef": "borough",
+              "displayName": "Quận"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a03_payment_borough_month"
+                        }
+                      },
+                      "Property": "trips"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a03_payment_borough_month.trips)",
+              "nativeQueryRef": "Sum of trips",
+              "displayName": "Số chuyến"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a03_payment_borough_month"
+                    }
+                  },
+                  "Property": "payment"
+                }
+              },
+              "queryRef": "a03_payment_borough_month.payment",
+              "nativeQueryRef": "payment",
+              "displayName": "Thanh toán"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "a03_payment_borough_month"
+                  }
+                },
+                "Property": "borough"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cơ cấu thanh toán theo quận'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

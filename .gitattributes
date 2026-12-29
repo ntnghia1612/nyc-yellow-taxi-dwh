@@ -1,0 +1,14 @@
+* text=auto
+
+# File .bat phải giữ CRLF, nếu không cmd.exe có thể chạy sai
+*.bat text eol=crlf
+HUONG_DAN_CHAY_LAI.txt text eol=crlf
+
+# File nhị phân
+*.parquet binary
+*.duckdb binary
+*.pbix binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.zip binary

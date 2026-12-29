@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v09_04",
+  "position": {
+    "x": 646,
+    "y": 398,
+    "z": 400,
+    "height": 310,
+    "width": 618,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a09_ratecode_tip_speed"
+                    }
+                  },
+                  "Property": "ratecode"
+                }
+              },
+              "queryRef": "a09_ratecode_tip_speed.ratecode",
+              "nativeQueryRef": "ratecode",
+              "displayName": "Mã giá cước"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a09_ratecode_tip_speed"
+                        }
+                      },
+                      "Property": "avg_minutes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a09_ratecode_tip_speed.avg_minutes)",
+              "nativeQueryRef": "Sum of avg_minutes",
+              "displayName": "Phút"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "a09_ratecode_tip_speed"
+                  }
+                },
+                "Property": "ratecode"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Thời gian chuyến trung bình (phút)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

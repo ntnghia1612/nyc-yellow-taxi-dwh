@@ -1,0 +1,5 @@
+# Dự án Mage (chạy:  mage start mage_orchestrator   hoặc   mage run mage_orchestrator tlc_dwh)
+project_type: standalone
+variables_dir: /home/src/.mage_data
+help_improve_mage: false
+project_uuid: f2b55f7a89ec4e578dbaf80cdeb0358e

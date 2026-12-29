@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: dim_time
+    columns:
+      - name: time_key
+        tests: [unique, not_null]
+  - name: dim_location
+    columns:
+      - name: location_key
+        tests: [unique, not_null]
+  - name: dim_vendor
+    columns:
+      - name: vendor_key
+        tests: [unique, not_null]
+  - name: dim_ratecode
+    columns:
+      - name: ratecode_key
+        tests: [unique, not_null]
+  - name: dim_payment_type
+    columns:
+      - name: payment_key
+        tests: [unique, not_null]
+  - name: dim_passenger_group
+    columns:
+      - name: passenger_group_key
+        tests: [unique, not_null]
+  - name: dim_distance_band
+    columns:
+      - name: distance_band_key
+        tests: [unique, not_null]
+  - name: dim_trip_flag
+    columns:
+      - name: trip_flag_key
+        tests: [unique, not_null]
+  - name: fact_trip
+    columns:
+      - name: pickup_date_key
+        tests: [not_null]
+      - name: src_month
+        tests: [not_null]

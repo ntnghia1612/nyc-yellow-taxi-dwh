@@ -1,0 +1,98 @@
+name: tlc_dwh
+uuid: tlc_dwh
+type: python
+description: DWH NYC Yellow Taxi 2024-2025 - kiểm tra nguồn, chiều, fact theo tháng, OLAP + BI, test, xuất Parquet
+blocks:
+- name: check_landing
+  uuid: check_landing
+  type: data_loader
+  language: python
+  executor_type: local_python
+  upstream_blocks: []
+  downstream_blocks: [run_dbt_dims]
+  all_upstream_blocks_executed: true
+  status: not_executed
+  configuration: {}
+  color: null
+  retry_config: null
+  timeout: null
+  has_callback: false
+  executor_config: null
+- name: run_dbt_dims
+  uuid: run_dbt_dims
+  type: transformer
+  language: python
+  executor_type: local_python
+  upstream_blocks: [check_landing]
+  downstream_blocks: [run_dbt_fact_month]
+  all_upstream_blocks_executed: true
+  status: not_executed
+  configuration: {}
+  color: null
+  retry_config: null
+  timeout: null
+  has_callback: false
+  executor_config: null
+- name: run_dbt_fact_month
+  uuid: run_dbt_fact_month
+  type: transformer
+  language: python
+  executor_type: local_python
+  upstream_blocks: [run_dbt_dims]
+  downstream_blocks: [run_dbt_olap_bi]
+  all_upstream_blocks_executed: true
+  status: not_executed
+  configuration: {}
+  color: null
+  retry_config: null
+  timeout: null
+  has_callback: false
+  executor_config: null
+- name: run_dbt_olap_bi
+  uuid: run_dbt_olap_bi
+  type: transformer
+  language: python
+  executor_type: local_python
+  upstream_blocks: [run_dbt_fact_month]
+  downstream_blocks: [export_parquet]
+  all_upstream_blocks_executed: true
+  status: not_executed
+  configuration: {}
+  color: null
+  retry_config: null
+  timeout: null
+  has_callback: false
+  executor_config: null
+- name: export_parquet
+  uuid: export_parquet
+  type: data_exporter
+  language: python
+  executor_type: local_python
+  upstream_blocks: [run_dbt_olap_bi]
+  downstream_blocks: []
+  all_upstream_blocks_executed: true
+  status: not_executed
+  configuration: {}
+  color: null
+  retry_config: null
+  timeout: null
+  has_callback: false
+  executor_config: null
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+data_integration: null
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+notification_config: {}
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags: []
+variables: {}
+widgets: []

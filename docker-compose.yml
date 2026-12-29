@@ -1,0 +1,13 @@
+services:
+  mage:
+    build: .
+    container_name: mage
+    command: mage start mage_orchestrator
+    ports:
+      - "6789:6789"
+    environment:
+      USER_CODE_PATH: /home/src/mage_orchestrator
+      TLC_MEMORY_LIMIT: ${TLC_MEMORY_LIMIT:-2GB}
+    volumes:
+      - .:/home/src
+    restart: unless-stopped

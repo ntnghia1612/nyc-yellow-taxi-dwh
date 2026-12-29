@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v11_02",
+  "position": {
+    "x": 770,
+    "y": 76,
+    "z": 200,
+    "height": 632,
+    "width": 494,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a13_zone_volume"
+                    }
+                  },
+                  "Property": "Zone"
+                }
+              },
+              "queryRef": "a13_zone_volume.Zone",
+              "nativeQueryRef": "Zone",
+              "displayName": "Khu"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a13_zone_volume"
+                    }
+                  },
+                  "Property": "Borough"
+                }
+              },
+              "queryRef": "a13_zone_volume.Borough",
+              "nativeQueryRef": "Borough",
+              "displayName": "Quận"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a13_zone_volume"
+                        }
+                      },
+                      "Property": "pickups"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a13_zone_volume.pickups)",
+              "nativeQueryRef": "Sum of pickups",
+              "displayName": "Lượt đón",
+              "format": "#,0"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a13_zone_volume"
+                        }
+                      },
+                      "Property": "dropoffs"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a13_zone_volume.dropoffs)",
+              "nativeQueryRef": "Sum of dropoffs",
+              "displayName": "Lượt trả",
+              "format": "#,0"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "a13_zone_volume"
+                      }
+                    },
+                    "Property": "pickups"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top khu theo lượt đón'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

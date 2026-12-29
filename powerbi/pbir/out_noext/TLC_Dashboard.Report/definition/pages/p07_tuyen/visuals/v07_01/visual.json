@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v07_01",
+  "position": {
+    "x": 16,
+    "y": 76,
+    "z": 100,
+    "height": 632,
+    "width": 618,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a07_top_routes"
+                    }
+                  },
+                  "Property": "pu_zone"
+                }
+              },
+              "queryRef": "a07_top_routes.pu_zone",
+              "nativeQueryRef": "pu_zone",
+              "displayName": "Khu đón"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a07_top_routes"
+                    }
+                  },
+                  "Property": "do_zone"
+                }
+              },
+              "queryRef": "a07_top_routes.do_zone",
+              "nativeQueryRef": "do_zone",
+              "displayName": "Khu trả"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a07_top_routes"
+                        }
+                      },
+                      "Property": "trips"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a07_top_routes.trips)",
+              "nativeQueryRef": "Sum of trips",
+              "displayName": "Số chuyến",
+              "format": "#,0"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a07_top_routes"
+                        }
+                      },
+                      "Property": "revenue_usd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a07_top_routes.revenue_usd)",
+              "nativeQueryRef": "Sum of revenue_usd",
+              "displayName": "Doanh thu (USD)",
+              "format": "#,0"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a07_top_routes"
+                        }
+                      },
+                      "Property": "avg_distance_mi"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a07_top_routes.avg_distance_mi)",
+              "nativeQueryRef": "Sum of avg_distance_mi",
+              "displayName": "Quãng đường TB (mi)",
+              "format": "#,0.00"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "a07_top_routes"
+                      }
+                    },
+                    "Property": "trips"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tuyến đông nhất toàn thành phố'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

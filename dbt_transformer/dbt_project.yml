@@ -1,0 +1,32 @@
+name: tlc_dwh
+version: '1.0.0'
+config-version: 2
+profile: tlc_dwh
+
+# Giữ tên thư mục số ít như Seminar TH BI2 (model, snapshot)
+model-paths: ["model"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshot"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  landing_dir: /home/src/data/landing                    # 24 file parquet, taxi_zone_lookup.csv, baseline_*.csv
+  parquet_pattern: "yellow_tripdata_{month}.parquet"     # {month} = yyyy-mm; ĐỔI nếu tên file khác
+  months: []                                             # [] = đủ 24 tháng; ví dụ --vars '{"months": ["2024-01"]}' chỉ chạy tháng đó
+
+models:
+  tlc_dwh:
+    staging:
+      +materialized: ephemeral        # dựng lại theo từng lần chạy để biến months có hiệu lực
+    dds:
+      +materialized: table
+      +schema: dds
+    olap:
+      +materialized: table
+      +schema: olap
+    bi:
+      +materialized: table
+      +schema: bi

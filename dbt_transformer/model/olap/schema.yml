@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: cube_trip
+    columns:
+      - name: date_level
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['All', 'Year', 'Quarter', 'Month', 'Day']

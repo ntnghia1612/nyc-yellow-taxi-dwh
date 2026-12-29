@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v09_01",
+  "position": {
+    "x": 16,
+    "y": 76,
+    "z": 100,
+    "height": 310,
+    "width": 618,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a09_ratecode_tip_speed"
+                    }
+                  },
+                  "Property": "ratecode"
+                }
+              },
+              "queryRef": "a09_ratecode_tip_speed.ratecode",
+              "nativeQueryRef": "ratecode",
+              "displayName": "Mã giá cước"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a09_ratecode_tip_speed"
+                        }
+                      },
+                      "Property": "pct_card"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a09_ratecode_tip_speed.pct_card)",
+              "nativeQueryRef": "Sum of pct_card",
+              "displayName": "Trả thẻ (%)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "a09_ratecode_tip_speed"
+                  }
+                },
+                "Property": "ratecode"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tỷ lệ chuyến trả bằng thẻ (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

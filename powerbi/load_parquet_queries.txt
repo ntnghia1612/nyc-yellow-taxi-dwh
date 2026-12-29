@@ -1,0 +1,88 @@
+NẠP DỮ LIỆU POWER BI TỪ PARQUET (B7)
+=====================================
+Cách làm (một lần, khoảng 10 phút):
+ 1. Power Query (Home > Transform data) > New Source > Blank Query > Advanced Editor. Dán khối "fnLoad" bên dưới, đặt tên truy vấn: fnLoad
+    (nếu thư mục khác D:\Bi\data\export_parquet thì sửa đường dẫn trong fnLoad).
+ 2. Với mỗi bảng: New Source > Blank Query > Advanced Editor > dán một dòng "let Source = fnLoad(...) in Source" > đổi tên truy vấn đúng như dòng "Tên truy vấn".
+    Tên bỏ tiền tố bi_ để các measure DAX trong ssis\README_buoc8.md dùng lại nguyên vẹn.
+ 3. Thêm taxi_zone_centroids.csv (Text/CSV) từ thư mục powerbi\ như README bước 8. Close & Apply.
+ 4. Làm tiếp mục 2 (cột ym, a08_long, a10_long) và mục 3 (DimMonth...) của ssis\README_buoc8.md.
+
+----- Tên truy vấn: fnLoad -----
+(name as text) as table =>
+let
+    Source = Parquet.Document(File.Contents("D:\Bi\data\export_parquet\" & name & ".parquet"))
+in
+    Source
+
+----- Tên truy vấn: a01_day -----
+let Source = fnLoad("bi_a01_day") in Source
+
+----- Tên truy vấn: a01_month -----
+let Source = fnLoad("bi_a01_month") in Source
+
+----- Tên truy vấn: a01_year -----
+let Source = fnLoad("bi_a01_year") in Source
+
+----- Tên truy vấn: a02_vendor_day -----
+let Source = fnLoad("bi_a02_vendor_day") in Source
+
+----- Tên truy vấn: a02_vendor_hour -----
+let Source = fnLoad("bi_a02_vendor_hour") in Source
+
+----- Tên truy vấn: a02_vendor_month -----
+let Source = fnLoad("bi_a02_vendor_month") in Source
+
+----- Tên truy vấn: a02_vendor_year -----
+let Source = fnLoad("bi_a02_vendor_year") in Source
+
+----- Tên truy vấn: a03_payment_borough_month -----
+let Source = fnLoad("bi_a03_payment_borough_month") in Source
+
+----- Tên truy vấn: a04_events -----
+let Source = fnLoad("bi_a04_events") in Source
+
+----- Tên truy vấn: a05_group_rate_distance -----
+let Source = fnLoad("bi_a05_group_rate_distance") in Source
+
+----- Tên truy vấn: a06_borough_kpi -----
+let Source = fnLoad("bi_a06_borough_kpi") in Source
+
+----- Tên truy vấn: a06_borough_month -----
+let Source = fnLoad("bi_a06_borough_month") in Source
+
+----- Tên truy vấn: a07_top_routes -----
+let Source = fnLoad("bi_a07_top_routes") in Source
+
+----- Tên truy vấn: a07_top_routes_by_borough -----
+let Source = fnLoad("bi_a07_top_routes_by_borough") in Source
+
+----- Tên truy vấn: a08_revenue_components -----
+let Source = fnLoad("bi_a08_revenue_components") in Source
+
+----- Tên truy vấn: a09_ratecode_tip_speed -----
+let Source = fnLoad("bi_a09_ratecode_tip_speed") in Source
+
+----- Tên truy vấn: a10_month_components -----
+let Source = fnLoad("bi_a10_month_components") in Source
+
+----- Tên truy vấn: a11_month_mix -----
+let Source = fnLoad("bi_a11_month_mix") in Source
+
+----- Tên truy vấn: a12_mom_yoy -----
+let Source = fnLoad("bi_a12_mom_yoy") in Source
+
+----- Tên truy vấn: a13_zone_volume -----
+let Source = fnLoad("bi_a13_zone_volume") in Source
+
+----- Tên truy vấn: a14_borough_hour -----
+let Source = fnLoad("bi_a14_borough_hour") in Source
+
+----- Tên truy vấn: olap_cube_trip -----
+let Source = fnLoad("olap_cube_trip") in Source
+
+----- Tên truy vấn: dim_location -----
+let Source = fnLoad("dim_location") in Source
+
+----- Tên truy vấn: dim_date -----
+let Source = fnLoad("dim_date") in Source

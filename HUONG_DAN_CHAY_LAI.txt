@@ -1,0 +1,236 @@
+﻿HƯỚNG DẪN CHẠY LẠI TOÀN BỘ DỰ ÁN KHO DỮ LIỆU NYC YELLOW TAXI 2024-2025
+Phiên bản Mage + dbt + DuckDB. Dành cho người chưa cài gì, ít đụng đến terminal.
+======================================================================
+
+TÓM TẮT
+-------
+Bạn chỉ cần: cài Docker Desktop (một lần), nhấp đúp 2 file .bat, rồi bấm một nút
+trên trang web của Mage. Pipeline tự dựng kho dữ liệu, chạy toàn bộ test của dbt
+và xuất file Parquet cho Power BI. Không phải gõ lệnh.
+
+Kết quả đúng khi hoàn tất:
+  - 89.892.322 dòng nguồn (24 tháng)
+  - 88.281.614 dòng vào bảng fact_trip
+  - 1.610.708 dòng bị loại (bảng reject_trip)
+  - mọi test của dbt đạt, ERROR=0
+
+Thời gian: tải dữ liệu 10 đến 40 phút (tùy mạng), dựng Docker lần đầu 5 đến 20
+phút, chạy pipeline khoảng 13 phút trên máy đã thử (máy khác có thể lâu hơn).
+
+
+PHẦN 0. MÁY CẦN CÓ
+------------------
+  - Windows 10 hoặc 11 bản 64 bit. (Mac, Linux: xem mục "Không dùng Windows" ở cuối.)
+  - RAM từ 8 GB (khuyên 16 GB).
+  - Ổ đĩa trống ít nhất 25 GB. Pipeline tự dừng nếu ổ còn dưới 15 GB.
+  - Có mạng (tải dữ liệu và tải Docker).
+  - Máy bật được ảo hóa (hầu hết máy đời mới đều bật sẵn).
+
+
+PHẦN 1. CÀI DOCKER DESKTOP (chỉ làm một lần)
+--------------------------------------------
+  1. Vào https://www.docker.com/products/docker-desktop , tải bản cho Windows và cài.
+     Giữ nguyên các lựa chọn mặc định (dùng WSL 2).
+  2. Khởi động lại máy nếu được yêu cầu.
+  3. Mở Docker Desktop, đồng ý điều khoản, chờ đến khi góc dưới trái hiện
+     "Engine running" (màu xanh). Không cần đăng nhập tài khoản.
+  Mỗi lần chạy dự án, Docker Desktop phải đang mở.
+
+
+PHẦN 2. ĐẶT THƯ MỤC DỰ ÁN
+-------------------------
+  1. Tải dự án (trên GitHub: nút Code, Download ZIP) rồi giải nén vào một thư mục NGẮN, KHÔNG DẤU, KHÔNG KHOẢNG TRẮNG, ví dụ:
+        C:\Bi        hoặc        D:\Bi
+     (Tránh: Desktop, Downloads, hoặc đường dẫn có tiếng Việt, vì Docker có thể
+     không đọc được.)
+  2. Trong thư mục đó phải thấy: data, dbt_transformer, mage_orchestrator, docs,
+     powerbi, docker-compose.yml, Dockerfile, và ba file TAI_DU_LIEU.bat,
+     KHOI_DONG.bat, DUNG.bat.
+  Các phần dưới đây gọi thư mục này là "thư mục Bi".
+
+
+PHẦN 3. CHUẨN BỊ DỮ LIỆU ĐẦU VÀO
+--------------------------------
+Thư mục data\landing phải có đủ 27 file:
+   24 file  yellow_tripdata_2024-01.parquet ... yellow_tripdata_2025-12.parquet
+    1 file  taxi_zone_lookup.csv
+    2 file  baseline_month.csv  và  baseline_loc_month.csv
+Cách làm:
+  1. Nhấp đúp  TAI_DU_LIEU.bat . Cửa sổ đen hiện ra và tải từng tháng từ trang
+     của NYC TLC (24 file, dung lượng khoảng 1 đến 2 GB). File nào đã có thì bỏ qua,
+     nên nếu đứt mạng chỉ cần nhấp đúp lại.
+     Cuối cùng cửa sổ báo "Da du 24 file parquet".
+     Nếu đã có sẵn file parquet: chép thẳng vào data\landing, không cần chạy file này.
+  2. Hai file baseline_month.csv và baseline_loc_month.csv KHÔNG tải được từ mạng:
+     đó là số liệu chuẩn để dbt đối chiếu. Hai file này có sẵn trong repo, nằm
+     trong data\landing; nếu thiếu, lấy lại từ repo gốc.
+     Thiếu hai file này thì pipeline vẫn tải và dựng kho, nhưng các test đối chiếu
+     (assert_month_vs_baseline, assert_loc_month_vs_baseline) sẽ báo lỗi.
+  Tên file parquet phải đúng mẫu yellow_tripdata_yyyy-mm.parquet.
+
+
+PHẦN 4. KHỞI ĐỘNG MAGE
+----------------------
+  1. Mở Docker Desktop và chờ "Engine running".
+  2. Nhấp đúp  KHOI_DONG.bat .
+     Lần đầu Docker tải Python rồi cài DuckDB, dbt và Mage, mất khoảng 10 đến 30 phút
+     (cần mạng; các lần sau chỉ vài giây).
+     Khi xong, trình duyệt tự mở http://localhost:6789 (nếu chưa mở, chờ thêm một
+     phút rồi tự vào địa chỉ đó).
+  3. Thấy trang Mage (Overview, Pipelines...) là thành công.
+
+
+PHẦN 5. CHẠY PIPELINE tlc_dwh TRÊN TRANG http://localhost:6789
+---------------------------------------------------------------
+Bước A. Mở pipeline
+  1. Vào http://localhost:6789 (Mage phải đang chạy, xem Phần 4).
+  2. Thanh bên trái, bấm biểu tượng  Pipelines  (hình sơ đồ nhánh, thứ hai từ trên).
+  3. Trong danh sách bấm tên  tlc_dwh .
+  4. Muốn xem hình dạng pipeline: bấm  Edit pipeline  ở thanh bên trái của pipeline.
+     Sẽ thấy 5 khối nối nhau theo thứ tự, từ trên xuống:
+        check_landing      kiểm tra đủ file và đủ ổ đĩa
+        run_dbt_dims       dựng 9 bảng chiều, chạy test của các chiều
+        run_dbt_fact_month nạp fact và reject từng tháng, đối chiếu số dòng sau mỗi tháng
+        run_dbt_olap_bi    dựng cube OLAP và 21 bảng BI, chạy TOÀN BỘ test dbt
+        export_parquet     ghi file Parquet vào data\export_parquet
+     Chỉ xem, đừng sửa code trong khối. Không bấm nút chạy ở từng khối.
+
+Bước B. Chạy cả pipeline một lần
+  1. Trong trang pipeline, bấm  Triggers  ở thanh bên trái.
+  2. Bấm nút  Run@once  (một số bản ghi là "Run pipeline now" hoặc "Run now").
+     Mage tạo một trigger loại @once và chạy ngay. Không đặt biến thì chạy đủ 24 tháng.
+  3. Bấm  Pipeline runs  (hoặc  Runs ) để theo dõi. Dòng đầu tiên là lần vừa chạy;
+     trạng thái đi từ  running  sang  completed  (xanh) hoặc  failed  (đỏ).
+  4. Bấm vào dòng của lần chạy để thấy từng khối. Bấm vào một khối để mở log của khối đó.
+     Làm mới trang (F5) để cập nhật tiến độ.
+  Mỗi lần bấm Run@once là một lần chạy mới. Đừng bấm liên tiếp khi lần trước còn đang
+  chạy, vì DuckDB chỉ cho một tiến trình ghi; hãy chờ lần trước xong hoặc dừng nó.
+
+Bước C. Chạy thử một phần (khoảng 2 phút, tùy chọn)
+  Trong Triggers bấm  New trigger , chọn Trigger type là  Schedule , Frequency là  Once ,
+  mở phần Runtime variables, thêm biến:
+        months    =    ["2024-01", "2024-02"]
+  Lưu rồi bấm  Start trigger  (hoặc  Run now ). Chạy một phần tháng chỉ kiểm tra được
+  phần nạp; khối OLAP, BI, test toàn bộ và xuất Parquet tự bỏ qua. Sau đó chạy lại bằng
+  Run@once (không biến) để làm đủ 24 tháng.
+  Nạp lại tất cả các tháng dù đã đạt: thêm biến  rerun = true .
+
+Bước D. Khi pipeline dừng giữa chừng hoặc báo failed
+  - Bấm vào khối đỏ, kéo xuống cuối log để đọc thông báo lỗi (Phần 9 liệt kê lỗi thường gặp).
+  - Sửa nguyên nhân (thiếu file, thiếu RAM, chương trình khác đang mở file DuckDB...),
+    rồi bấm Run@once lần nữa. Pipeline chỉ nạp các tháng chưa đạt theo nhật ký
+    etl.run_log, nên không phải làm lại từ đầu.
+
+Cách khác, nếu muốn chạy bằng một dòng lệnh ngay trên trang Mage (không bắt buộc):
+  Thanh bên trái, bấm biểu tượng  Terminal  (hình ô vuông có dấu >_, gần cuối), rồi gõ
+        cd /home/src && mage run mage_orchestrator tlc_dwh
+  Chạy riêng toàn bộ test dbt, không dựng lại gì:
+        cd /home/src/dbt_transformer && dbt test --profiles-dir .
+  Cũng trong Terminal này có thể kiểm tra phiên bản bằng
+        pip freeze | grep -i -E "dbt|duckdb"
+
+
+PHẦN 6. ĐỌC KẾT QUẢ VÀ KIỂM TRA
+-------------------------------
+Mở lần chạy vừa xong, bấm vào từng khối để xem log:
+  - run_dbt_dims:        test của chiều đều PASS. Số dòng các chiều: date 763, time 1.441,
+                         location 266, trip_flag 48, vendor 5, ratecode 7, payment 7,
+                         passenger_group 4, distance_band 7.
+  - run_dbt_fact_month:  mỗi tháng một khối log "=== Tháng yyyy-mm ===". Tháng 2024-01
+                         ra fact 2.928.327 và loại 36.297 (cộng lại 2.964.624).
+  - run_dbt_olap_bi:     dòng tổng kết của dbt test ở cuối log phải có ERROR=0
+                         (dự kiến PASS=30).
+  - export_parquet:      xong không báo lỗi.
+Thư mục data\export_parquet phải có đủ 24 file .parquet (21 file bi_*, cộng
+olap_cube_trip, dim_location, dim_date).
+Khối nào đỏ: bấm vào để đọc log; thông báo lỗi nằm ở cuối log.
+
+
+PHẦN 7. POWER BI (TÙY CHỌN)
+---------------------------
+Cần Power BI Desktop (miễn phí, từ Microsoft Store).
+Cách đơn giản nhất: tải file  TLC_Dashboard.pbix  (xem mục Releases của repo hoặc liên kết trong README) và chép vào thư mục powerbi
+rồi nhấp đúp để mở. File .pbix là chế độ Import, đã chứa sẵn dữ liệu bên trong, nên
+mở lên là xem được ngay, KHÔNG cần chạy pipeline và KHÔNG cần bấm Refresh.
+Đối chiếu: trang 1 khi chưa lọc ra 88.281.614 chuyến; chọn 2024 ra 40.548.366, chọn 2025
+ra 47.733.248; trang 6 Manhattan 76.998.052 chuyến.
+
+Chỉ khi muốn nạp lại dữ liệu vừa chạy từ pipeline (nút Refresh):
+  1. File, Options and settings, Data source settings, chọn nguồn đang trỏ tới
+     D:\Bi\data\export_parquet, bấm Change Source và đổi sang thư mục
+     data\export_parquet của thư mục Bi trên máy bạn.
+     (Nếu dùng truy vấn fnLoad: Home, Transform data, mở truy vấn fnLoad, sửa đường dẫn
+     trong Advanced Editor.)
+  2. Bấm Refresh. Số liệu ra giống bản gốc nếu dữ liệu nguồn không đổi.
+Muốn xem số liệu mà không mở dashboard, có thể mở thẳng các file trong
+data\export_parquet bằng công cụ đọc Parquet bất kỳ.
+Dựng lại dashboard từ đầu (không có file .pbix) rất tốn công; làm theo
+powerbi\load_parquet_queries.txt, ssis\README_buoc8.md (mục 2 và 3) và
+powerbi\pbir\README_dashboard_code.md.
+
+
+PHẦN 8. DỪNG, CHẠY LẠI, LÀM LẠI TỪ ĐẦU
+--------------------------------------
+  - Tắt Mage:        nhấp đúp DUNG.bat (dữ liệu trong thư mục data vẫn còn).
+  - Bật lại:         nhấp đúp KHOI_DONG.bat (lần sau rất nhanh).
+  - Chạy lại pipeline lấy số mới: vào Mage, bấm Run@once lần nữa. Chạy lại không làm
+    trùng dữ liệu, vì mỗi tháng được xóa rồi nạp lại đúng tháng đó.
+  - Làm lại từ đầu (kho trống): nhấp đúp DUNG.bat, xóa file data\duckdb\dw_tlc.duckdb
+    (và thư mục data\duckdb\tmp nếu có), nhấp đúp KHOI_DONG.bat, rồi Run@once.
+  - Đặt lịch chạy tự động: trong Mage, Triggers, New trigger, chọn Schedule
+    (ví dụ @monthly). Chỉ chạy được khi Docker Desktop đang mở và file parquet của
+    tháng mới đã có trong data\landing.
+  - Máy khỏe, muốn chạy nhanh hơn: mở file .env bằng Notepad, đổi
+    TLC_MEMORY_LIMIT=2GB thành 4GB (máy RAM từ 16 GB), lưu, rồi nhấp đúp KHOI_DONG.bat.
+
+
+PHẦN 9. LỖI THƯỜNG GẶP
+----------------------
+  Hiện tượng                          Cách xử lý
+  ----------------------------------  ---------------------------------------------------
+  KHOI_DONG báo Docker chưa chạy      Mở Docker Desktop, chờ "Engine running", chạy lại.
+  Docker báo thiếu WSL 2 hoặc ảo hóa  Làm theo thông báo của Docker Desktop (bật WSL 2,
+                                      bật Virtualization trong BIOS), khởi động lại máy.
+  Trang localhost:6789 không mở       Chờ thêm 1 đến 2 phút; kiểm tra Docker Desktop,
+                                      mục Containers, thấy "mage" đang Running.
+  Cổng 6789 đã bị dùng                Tắt chương trình đang dùng cổng đó, hoặc nhấp đúp
+                                      DUNG.bat rồi KHOI_DONG.bat.
+  check_landing báo "Thiếu ... file"  Chạy lại TAI_DU_LIEU.bat; kiểm tra tên file đúng mẫu.
+  check_landing báo ổ đĩa còn ít      Giải phóng ổ đĩa (cần trên 15 GB trống).
+  Lỗi "database is locked"            Đóng chương trình khác đang mở dw_tlc.duckdb
+                                      (DBeaver, DuckDB CLI...), rồi Run@once lại.
+  Lỗi "Out of Memory"                 Tăng TLC_MEMORY_LIMIT trong file .env (ví dụ 3GB),
+                                      chạy lại KHOI_DONG.bat, Run@once. Nếu vẫn lỗi, vào
+                                      Docker Desktop, Settings, Resources, tăng bộ nhớ.
+  Test baseline báo lỗi               Kiểm tra data\landing có đủ hai file baseline_*.csv.
+                                      Nếu có đủ mà vẫn lệch, file TLC có thể đã được cập
+                                      nhật so với bản gốc; so số dòng nguồn với 89.892.322.
+  Một tháng tải về lỗi, file rỗng     Xóa file tháng đó trong data\landing, chạy lại
+                                      TAI_DU_LIEU.bat.
+
+
+KHÔNG DÙNG WINDOWS
+------------------
+Mac hoặc Linux: cài Docker, mở terminal ở thư mục Bi và chạy
+    docker compose up -d --build
+rồi mở http://localhost:6789 và làm từ Phần 5. File parquet tải từ
+https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_yyyy-mm.parquet
+và https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv vào data/landing.
+
+
+CÁC FILE TRONG THƯ MỤC BI
+-------------------------
+  TAI_DU_LIEU.bat       tải 24 file parquet và bảng khu vực vào data\landing
+  KHOI_DONG.bat         bật Mage trong Docker, mở trang web
+  DUNG.bat              tắt Mage
+  docker-compose.yml    khai báo container Mage, gắn thư mục Bi vào /home/src
+  Dockerfile, requirements.txt   Python 3.11 + DuckDB + dbt + Mage, phiên bản đã ghim
+  .env                  giới hạn bộ nhớ DuckDB (TLC_MEMORY_LIMIT)
+  data\landing          dữ liệu đầu vào
+  data\duckdb           kho dữ liệu (dw_tlc.duckdb), tạo khi chạy
+  data\export_parquet   kết quả xuất cho Power BI
+  dbt_transformer       mô hình dbt (staging, dds, olap, bi) và test
+  mage_orchestrator     pipeline tlc_dwh (5 khối)
+  powerbi               TLC_Dashboard.pbix (chép vào đây), gói dashboard và truy vấn nạp Parquet
+  docs\README_mage_dbt.md  bản kỹ thuật, có lệnh dbt từng bước (dành cho người rành terminal)
+  ssis                  bản dự phòng bằng SSIS và SQL Server (không cần cho bản này)

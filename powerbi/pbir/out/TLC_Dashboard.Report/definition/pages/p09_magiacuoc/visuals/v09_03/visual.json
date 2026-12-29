@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v09_03",
+  "position": {
+    "x": 16,
+    "y": 398,
+    "z": 300,
+    "height": 310,
+    "width": 618,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a09_ratecode_tip_speed"
+                    }
+                  },
+                  "Property": "ratecode"
+                }
+              },
+              "queryRef": "a09_ratecode_tip_speed.ratecode",
+              "nativeQueryRef": "ratecode",
+              "displayName": "Mã giá cước"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a09_ratecode_tip_speed"
+                        }
+                      },
+                      "Property": "avg_speed_mph"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a09_ratecode_tip_speed.avg_speed_mph)",
+              "nativeQueryRef": "Sum of avg_speed_mph",
+              "displayName": "Tốc độ (mph)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "a09_ratecode_tip_speed"
+                  }
+                },
+                "Property": "ratecode"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tốc độ trung bình (mph)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

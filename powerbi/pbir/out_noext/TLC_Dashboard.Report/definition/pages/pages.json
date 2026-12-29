@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p01_tongquan",
+    "p02_hang",
+    "p03_thanhtoan",
+    "p04_luotdon",
+    "p05_hanhkhach",
+    "p06_quan",
+    "p07_tuyen",
+    "p08_cauphan",
+    "p09_magiacuoc",
+    "p10_thaydoi",
+    "p11_bando",
+    "p12_olap"
+  ],
+  "activePageName": "p01_tongquan"
+}

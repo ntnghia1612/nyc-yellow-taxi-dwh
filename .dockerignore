@@ -1,0 +1,6 @@
+# Dockerfile không COPY gì từ thư mục này; loại dữ liệu để docker build không phải quét chúng
+data
+.git
+ssis
+powerbi
+docs

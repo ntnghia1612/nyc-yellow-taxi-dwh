@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "v09_02",
+  "position": {
+    "x": 646,
+    "y": 76,
+    "z": 200,
+    "height": 310,
+    "width": 618,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "a09_ratecode_tip_speed"
+                    }
+                  },
+                  "Property": "ratecode"
+                }
+              },
+              "queryRef": "a09_ratecode_tip_speed.ratecode",
+              "nativeQueryRef": "ratecode",
+              "displayName": "Mã giá cước"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "a09_ratecode_tip_speed"
+                        }
+                      },
+                      "Property": "tip_pct_of_fare"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(a09_ratecode_tip_speed.tip_pct_of_fare)",
+              "nativeQueryRef": "Sum of tip_pct_of_fare",
+              "displayName": "Boa/cước (%)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "a09_ratecode_tip_speed"
+                  }
+                },
+                "Property": "ratecode"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tiền boa so với cước, chuyến trả thẻ (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
